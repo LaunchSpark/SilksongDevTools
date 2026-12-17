@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>netstandard2.1</TargetFramework>
+    <AssemblyName>SilksongDevTools</AssemblyName>
+    <RootNamespace>SilksongDevTools</RootNamespace>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="BepInEx" HintPath="$(BepInExCore)\BepInEx.dll" Private="false" />
+    <Reference Include="0Harmony" HintPath="$(BepInExCore)\0Harmony.dll" Private="false" />
+    <Reference Include="Assembly-CSharp" HintPath="$(GameManaged)\Assembly-CSharp.dll" Private="false" />
+    <Reference Include="UnityEngine" HintPath="$(GameManaged)\UnityEngine.dll" Private="false" />
+    <Reference Include="UnityEngine.CoreModule" HintPath="$(GameManaged)\UnityEngine.CoreModule.dll" Private="false" />
+    <Reference Include="Unity.InputSystem" HintPath="$(GameManaged)\Unity.InputSystem.dll" Private="false" />
+    <Reference Include="UnityEngine.ScreenCaptureModule" HintPath="$(GameManaged)\UnityEngine.ScreenCaptureModule.dll" Private="false" />
+    <Reference Include="UnityEngine.ImageConversionModule" HintPath="$(GameManaged)\UnityEngine.ImageConversionModule.dll" Private="false" />
+    <Reference Include="PlayMaker" HintPath="$(GameManaged)\PlayMaker.dll" Private="false" />
+    <Reference Include="UnityEngine.UI" HintPath="$(GameManaged)\UnityEngine.UI.dll" Private="false" />
+    <Reference Include="TeamCherry.Localization" HintPath="$(GameManaged)\TeamCherry.Localization.dll" Private="false" />
+  </ItemGroup>
+
+  <!-- Copy the plugin (and its XML docs, for mods that build against it) into the profile after every build. -->
+  <Target Name="Deploy" AfterTargets="Build" Condition="Exists('$(ProfileDir)\BepInEx')">
+    <ItemGroup>
+      <PluginFiles Include="$(OutDir)SilksongDevTools.dll;$(OutDir)SilksongDevTools.xml" />
+    </ItemGroup>
+    <!-- WarnAndContinue: the running game locks the DLL; quit it to deploy. -->
+    <Copy SourceFiles="@(PluginFiles)" DestinationFolder="$(ProfileDir)\BepInEx\plugins\SilksongDevTools" SkipUnchangedFiles="true" ContinueOnError="WarnAndContinue">
+      <Output TaskParameter="CopiedFiles" ItemName="DeployedFiles" />
+    </Copy>
+    <Message Importance="high" Condition="'@(DeployedFiles)' != ''" Text="Deployed @(DeployedFiles->'%(Filename)%(Extension)') to $(ProfileDir)\BepInEx\plugins\SilksongDevTools" />
+  </Target>
+</Project>

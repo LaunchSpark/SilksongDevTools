@@ -1,0 +1,15 @@
+<Project>
+  <!-- Paths to the game install and the mod manager profile the plugin deploys into. Set yours in
+       plugin/Local.props (git-ignored), or on the command line: dotnet build -p:SilksongDir=... -p:ProfileName=... -->
+  <Import Project="Local.props" Condition="Exists('$(MSBuildThisFileDirectory)Local.props')" />
+  <PropertyGroup>
+    <SilksongDir Condition="'$(SilksongDir)' == ''">C:\Program Files (x86)\Steam\steamapps\common\Hollow Knight Silksong</SilksongDir>
+    <GameManaged>$(SilksongDir)\Hollow Knight Silksong_Data\Managed</GameManaged>
+    <ProfileName Condition="'$(ProfileName)' == ''">Default</ProfileName>
+    <ProfileDir Condition="'$(ProfileDir)' == ''">$(APPDATA)\Thunderstore Mod Manager\DataFolder\HollowKnightSilksong\profiles\$(ProfileName)</ProfileDir>
+    <BepInExCore Condition="'$(BepInExCore)' == ''">$(ProfileDir)\BepInEx\core</BepInExCore>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+  </PropertyGroup>
+</Project>

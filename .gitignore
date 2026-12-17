@@ -1,0 +1,15 @@
+# Generated files (scene table, dumps)
+cache/
+
+# Machine-specific build paths
+plugin/Local.props
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+
+# .NET build output
+bin/
+obj/
